@@ -1,0 +1,66 @@
+[
+  {
+    "user_id": 1,
+    "style": "casual",
+    "occasion": "casual",
+    "color": "blue",
+    "budget": "50-100",
+    "rating": 5
+  },
+  {
+    "user_id": 1,
+    "style": "formal",
+    "occasion": "work",
+    "color": "black",
+    "budget": "200+",
+    "rating": 4
+  },
+  {
+    "user_id": 2,
+    "style": "casual",
+    "occasion": "casual",
+    "color": "white",
+    "budget": "50-100",
+    "rating": 5
+  },
+  {
+    "user_id": 2,
+    "style": "party",
+    "occasion": "party",
+    "color": "red",
+    "budget": "100-200",
+    "rating": 4
+  },
+  {
+    "user_id": 3,
+    "style": "formal",
+    "occasion": "work",
+    "color": "navy",
+    "budget": "200+",
+    "rating": 5
+  },
+  {
+    "user_id": 3,
+    "style": "casual",
+    "occasion": "casual",
+    "color": "blue",
+    "budget": "50-100",
+    "rating": 3
+  },
+  {
+    "user_id": 4,
+    "style": "party",
+    "occasion": "party",
+    "color": "black",
+    "budget": "100-200",
+    "rating": 5
+  },
+  {
+    "user_id": 4,
+    "style": "casual",
+    "occasion": "casual",
+    "color": "white",
+    "budget": "50-100",
+    "rating": 4
+  }
+]

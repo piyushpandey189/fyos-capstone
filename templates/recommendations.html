@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - Find Your Own Style{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="fas fa-magic me-2"></i>AI-Powered Style Recommendations</h1>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" onclick="generateNewOutfit()">
+                        <i class="fas fa-wand-magic-sparkles me-2"></i>Generate New Outfit
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="filterByStyle('all')">
+                        <i class="fas fa-filter me-2"></i>All Styles
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if user_profile %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <h6><i class="fas fa-robot me-2"></i>AI Analysis</h6>
+                <p class="mb-0">Based on your profile: <strong>{{ user_profile[4] }}</strong> style, <strong>{{ user_profile[5] }}</strong> colors, <strong>{{ user_profile[7] }}</strong> budget range. Our AI has curated these recommendations just for you!</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-filter me-2"></i>Smart Filters</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-outline-primary btn-sm w-100" onclick="filterByStyle('casual')">Casual</button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-outline-primary btn-sm w-100" onclick="filterByStyle('formal')">Formal</button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-outline-primary btn-sm w-100" onclick="filterByStyle('party')">Party</button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-outline-primary btn-sm w-100" onclick="filterByStyle('sporty')">Sporty</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="recommendationsContainer">
+        {% for outfit in recommendations %}
+        <div class="col-lg-4 col-md-6 mb-4 outfit-card" data-style="{{ outfit.get('tags', [''])[0] if outfit.get('tags') else 'casual' }}">
+            <div class="card h-100">
+                <div class="position-relative">
+                    <img src="{{ outfit.image }}" class="card-img-top" alt="{{ outfit.name }}" style="height: 300px; object-fit: cover;">
+                    {% if outfit.get('ai_generated') %}
+                    <span class="badge bg-success position-absolute top-0 end-0 m-2">
+                        <i class="fas fa-robot me-1"></i>AI Generated
+                    </span>
+                    {% endif %}
+                    {% if outfit.get('personalized') %}
+                    <span class="badge bg-primary position-absolute top-0 start-0 m-2">
+                        <i class="fas fa-magic me-1"></i>Personalized
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ outfit.name }}</h5>
+                    <p class="card-text flex-grow-1">{{ outfit.description }}</p>
+                    
+                    {% if outfit.get('ai_reason') %}
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-lightbulb me-1"></i>{{ outfit.ai_reason }}
+                        </small>
+                    </div>
+                    {% endif %}
+                    
+                    {% if outfit.get('ai_confidence') %}
+                    <div class="mb-2">
+                        <div class="d-flex align-items-center">
+                            <small class="text-muted me-2">AI Confidence:</small>
+                            <div class="progress flex-grow-1" style="height: 8px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: {{ (outfit.ai_confidence * 100) | round }}%"
+                                     aria-valuenow="{{ (outfit.ai_confidence * 100) | round }}" 
+                                     aria-valuemin="0" aria-valuemax="100">
+                                </div>
+                            </div>
+                            <small class="text-muted ms-2">{{ (outfit.ai_confidence * 100) | round }}%</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <span class="badge bg-primary fs-6">{{ outfit.price_range }}</span>
+                        {% if outfit.get('source') == 'kaggle_dataset' %}
+                        <span class="badge bg-info ms-1">
+                            <i class="fas fa-database me-1"></i>Kaggle Dataset
+                        </span>
+                        {% endif %}
+                        {% if outfit.get('tags') %}
+                        <div class="mt-2">
+                            {% for tag in outfit.tags[:3] %}
+                            <span class="badge bg-secondary me-1">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="showShoppingLinks('{{ outfit.name }}', {{ outfit.shopping_links | tojson }})">
+                            <i class="fas fa-shopping-bag me-2"></i>Smart Shopping
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="saveOutfit('{{ outfit.name }}')">
+                            <i class="fas fa-heart me-2"></i>Save Outfit
+                        </button>
+                        {% if outfit.get('styling_tips') %}
+                        <button class="btn btn-outline-info btn-sm" onclick="showStylingTips('{{ outfit.styling_tips }}')">
+                            <i class="fas fa-lightbulb me-1"></i>Styling Tips
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Style Tips</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <h6>Fit is Everything</h6>
+                                    <p class="text-muted small">Make sure your clothes fit well - it makes all the difference in looking polished.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <h6>Accessorize Wisely</h6>
+                                    <p class="text-muted small">A simple watch or necklace can elevate any outfit without being overwhelming.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <h6>Color Coordination</h6>
+                                    <p class="text-muted small">Stick to 2-3 colors maximum for a cohesive and put-together look.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shopping Links Modal -->
+<div class="modal fade" id="shoppingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="shoppingModalTitle">Shop This Look</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="shoppingModalBody">
+                <!-- Shopping links will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function generateNewOutfit() {
+    const styles = ['casual', 'formal', 'party'];
+    const randomStyle = styles[Math.floor(Math.random() * styles.length)];
+    
+    fetch('/generate_outfit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ style: randomStyle })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Add new outfit to the page
+        const container = document.getElementById('recommendationsContainer');
+        const newOutfit = createOutfitCard(data.outfit);
+        container.insertAdjacentHTML('afterbegin', newOutfit);
+        
+        // Show success message
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-success alert-dismissible fade show';
+        alert.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>New outfit generated successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        container.parentNode.insertBefore(alert, container);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while generating a new outfit.');
+    });
+}
+
+function createOutfitCard(outfit) {
+    return `
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <img src="${outfit.image}" class="card-img-top" alt="${outfit.name}" style="height: 300px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${outfit.name}</h5>
+                    <p class="card-text flex-grow-1">${outfit.description}</p>
+                    <div class="mb-3">
+                        <span class="badge bg-primary fs-6">${outfit.price_range}</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="showShoppingLinks('${outfit.name}', ${JSON.stringify(outfit.shopping_links)})">
+                            <i class="fas fa-shopping-bag me-2"></i>Shop This Look
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="saveOutfit('${outfit.name}')">
+                            <i class="fas fa-heart me-2"></i>Save Outfit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function showShoppingLinks(outfitName, shoppingLinks) {
+    document.getElementById('shoppingModalTitle').textContent = `Shop ${outfitName}`;
+    
+    let linksHtml = '<div class="row">';
+    for (const [item, url] of Object.entries(shoppingLinks)) {
+        linksHtml += `
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h6 class="card-title text-capitalize">${item.replace('_', ' ')}</h6>
+                        <a href="${url}" target="_blank" class="btn btn-primary btn-sm">
+                            <i class="fas fa-external-link-alt me-1"></i>Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    linksHtml += '</div>';
+    
+    document.getElementById('shoppingModalBody').innerHTML = linksHtml;
+    
+    const modal = new bootstrap.Modal(document.getElementById('shoppingModal'));
+    modal.show();
+}
+
+function saveOutfit(outfitName) {
+    // In a real application, this would save to the database
+    alert(`Outfit "${outfitName}" saved to your favorites!`);
+}
+
+function filterByStyle(style) {
+    const cards = document.querySelectorAll('.outfit-card');
+    
+    cards.forEach(card => {
+        const cardStyle = card.getAttribute('data-style');
+        if (style === 'all' || cardStyle === style) {
+            card.style.display = 'block';
+            card.classList.add('fade-in');
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Update active filter button
+    document.querySelectorAll('.btn-outline-primary').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function showStylingTips(tips) {
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-lightbulb me-2"></i>Styling Tips</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>${tips}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+</script>
+{% endblock %}

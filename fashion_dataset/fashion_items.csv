@@ -1,0 +1,9 @@
+id,name,category,subcategory,style,color,brand,price_usd,size,material,occasion,season,image_url,description,tags
+1,Classic White Shirt,tops,shirts,formal,white,Zara,29.99,M,cotton,work,all,https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400,Classic white cotton shirt perfect for office wear,"professional,clean,versatile"
+2,Dark Blue Jeans,bottoms,jeans,casual,blue,Levi's,79.99,32,denim,casual,all,https://images.unsplash.com/photo-1542272604-787c3835535d?w=400,Classic dark blue denim jeans,"comfortable,durable,versatile"
+3,Black Blazer,outerwear,blazers,formal,black,H&M,89.99,L,wool,work,all,https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400,Professional black blazer for formal occasions,"professional,sharp,elegant"
+4,White Sneakers,footwear,sneakers,casual,white,Nike,99.99,10,canvas,casual,all,https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400,Classic white canvas sneakers,"comfortable,trendy,versatile"
+5,Red Summer Dress,dresses,casual_dresses,casual,red,Forever 21,39.99,M,cotton,casual,summer,https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400,Light and breezy red summer dress,"summer,comfortable,colorful"
+6,Navy Suit,suits,business_suits,formal,navy,Hugo Boss,399.99,L,wool,work,all,https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400,Professional navy business suit,"professional,high-quality,formal"
+7,Denim Jacket,outerwear,jackets,casual,blue,Gap,69.99,M,denim,casual,spring,https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400,Classic blue denim jacket,"casual,trendy,versatile"
+8,Black Leather Boots,footwear,boots,casual,black,Timberland,149.99,10,leather,casual,winter,https://images.unsplash.com/photo-1544966503-7cc4a7b6e8e5?w=400,Durable black leather boots,"durable,comfortable,stylish"

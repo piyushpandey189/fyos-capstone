@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chat - Find Your Own Style{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0"><i class="fas fa-robot me-2"></i>AI Style Assistant</h3>
+                    <p class="text-muted mb-0">Ask me anything about fashion and style!</p>
+                </div>
+                <div class="card-body">
+                    <div id="chatContainer" class="chat-container">
+                        <div class="chat-message bot-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot me-2"></i>
+                                Hello! I'm your AI style assistant. I can help you with outfit recommendations, style advice, color suggestions, and more. What would you like to know?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group mt-3">
+                        <input type="text" id="messageInput" class="form-control" placeholder="Ask me about fashion..." onkeypress="handleKeyPress(event)">
+                        <button class="btn btn-primary" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <h6>Quick Questions:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('What should I wear for a job interview?')">
+                                Job Interview
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('What colors look good on me?')">
+                                Color Advice
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('Casual outfit ideas')">
+                                Casual Ideas
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('What should I wear to a party?')">
+                                Party Outfit
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('How to dress for summer?')">
+                                Summer Style
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="askQuickQuestion('Budget fashion tips')">
+                                Budget Tips
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-lg-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-magic fa-3x text-primary mb-3"></i>
+                    <h5>Generate Outfit</h5>
+                    <p class="text-muted">Let AI create a complete outfit for you</p>
+                    <button class="btn btn-primary" onclick="generateOutfit('party')">
+                        <i class="fas fa-wand-magic-sparkles me-2"></i>Generate
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-palette fa-3x text-success mb-3"></i>
+                    <h5>Color Analysis</h5>
+                    <p class="text-muted">Get personalized color recommendations</p>
+                    <button class="btn btn-success" onclick="askQuickQuestion('What colors should I wear? [blue] [deals]')">
+                        <i class="fas fa-palette me-2"></i>Analyze
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-shopping-bag fa-3x text-warning mb-3"></i>
+                    <h5>Find Deals</h5>
+                    <p class="text-muted">Discover the best fashion deals</p>
+                    <button class="btn btn-warning" onclick="askQuickQuestion('Where can I find good deals on clothes?')">
+                        <i class="fas fa-tags me-2"></i>Find Deals
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="outfitModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Generated Outfit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="outfitModalBody">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="generateNewOutfit()">Generate Another</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (message === '') return;
+    
+   
+    addMessage(message, 'user');
+    input.value = '';
+    
+    
+    addTypingIndicator();
+    
+   
+    fetch('/chat_message', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(response => response.json())
+    .then(data => {
+        removeTypingIndicator();
+        addMessage(data.response, 'bot');
+    })
+    .catch(error => {
+        removeTypingIndicator();
+        addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+        console.error('Error:', error);
+    });
+}
+
+function askQuickQuestion(question) {
+    document.getElementById('messageInput').value = question;
+    sendMessage();
+}
+
+function addMessage(message, sender) {
+    const container = document.getElementById('chatContainer');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chat-message ${sender}-message`;
+    
+    const icon = sender === 'user' ? 'fas fa-user' : 'fas fa-robot';
+    const messageContent = `
+        <div class="message-content">
+            <i class="${icon} me-2"></i>
+            ${message}
+        </div>
+    `;
+    
+    messageDiv.innerHTML = messageContent;
+    container.appendChild(messageDiv);
+    
+   
+    container.scrollTop = container.scrollHeight;
+}
+
+function addTypingIndicator() {
+    const container = document.getElementById('chatContainer');
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'chat-message bot-message';
+    typingDiv.id = 'typingIndicator';
+    typingDiv.innerHTML = `
+        <div class="message-content">
+            <i class="fas fa-robot me-2"></i>
+            <span class="typing-dots">
+                <span>.</span><span>.</span><span>.</span>
+            </span>
+        </div>
+    `;
+    container.appendChild(typingDiv);
+    container.scrollTop = container.scrollHeight;
+}
+
+function removeTypingIndicator() {
+    const typingIndicator = document.getElementById('typingIndicator');
+    if (typingIndicator) {
+        typingIndicator.remove();
+    }
+}
+
+function generateOutfit(forceStyle) {
+    const styles = ['casual', 'formal', 'party'];
+    const chosen = (forceStyle && styles.includes(forceStyle)) ? forceStyle : styles[Math.floor(Math.random() * styles.length)];
+    
+    fetch('/generate_outfit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ style: chosen })
+    })
+    .then(response => response.json())
+    .then(data => {
+        showGeneratedOutfit(data.outfit);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while generating the outfit.');
+    });
+}
+
+function showGeneratedOutfit(outfit) {
+    const modalBody = document.getElementById('outfitModalBody');
+    modalBody.innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <img src="${outfit.image}" class="img-fluid rounded" alt="${outfit.name}">
+            </div>
+            <div class="col-md-6">
+                <h5>${outfit.name}</h5>
+                <p>${outfit.description}</p>
+                <p><strong>Price Range:</strong> ${outfit.price_range}</p>
+                <div class="mt-3">
+                    <h6>Shopping Links:</h6>
+                    <div class="d-grid gap-2">
+                        ${Object.entries(outfit.shopping_links).map(([item, url]) => 
+                            `<a href="${url}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-external-link-alt me-1"></i>Shop ${item.replace('_', ' ')}
+                            </a>`
+                        ).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('outfitModal'));
+    modal.show();
+}
+
+function generateNewOutfit() {
+    generateOutfit();
+}
+</script>
+{% endblock %}

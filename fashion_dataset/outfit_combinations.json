@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "name": "Casual Weekend Look",
+    "style": "casual",
+    "occasion": "casual",
+    "items": [
+      1,
+      2,
+      3
+    ],
+    "description": "Perfect casual outfit for weekend outings",
+    "price_range": "$100-200",
+    "image_url": "https://cdn.shopify.com/s/files/1/0696/1303/files/home-featured-Venture_Hoodie_480x480.jpg?v=1716126351",
+    "tags": "casual,comfortable,weekend"
+  },
+  {
+    "id": 2,
+    "name": "Street Style Casual",
+    "style": "casual",
+    "occasion": "casual",
+    "items": [
+      5,
+      2,
+      3
+    ],
+    "description": "Trendy street style for casual days",
+    "price_range": "$150-250",
+    "image_url": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400",
+    "tags": "casual,street,trendy"
+  },
+  {
+    "id": 3,
+    "name": "Spring Casual",
+    "style": "casual",
+    "occasion": "casual",
+    "items": [
+      1,
+      2,
+      4
+    ],
+    "description": "Light spring casual outfit",
+    "price_range": "$120-200",
+    "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+    "tags": "casual,spring,versatile"
+  },
+  {
+    "id": 4,
+    "name": "Business Professional",
+    "style": "formal",
+    "occasion": "work",
+    "items": [
+      6,
+      7,
+      9
+    ],
+    "description": "Complete professional look for business meetings",
+    "price_range": "$300-400",
+    "image_url": "https://d1fufvy4xao6k9.cloudfront.net/images/blog/posts/2019/11/ig_fw19_suit_6.jpg",
+    "tags": "professional,business,formal"
+  },
+  {
+    "id": 5,
+    "name": "Executive Look",
+    "style": "formal",
+    "occasion": "work",
+    "items": [
+      8,
+      6,
+      9
+    ],
+    "description": "High-end executive business attire",
+    "price_range": "$500-700",
+    "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+    "tags": "professional,executive,formal"
+  },
+  {
+    "id": 6,
+    "name": "Smart Casual Office",
+    "style": "formal",
+    "occasion": "work",
+    "items": [
+      6,
+      10,
+      3
+    ],
+    "description": "Modern smart casual for office",
+    "price_range": "$150-250",
+    "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+    "tags": "professional,smart-casual,modern"
+  },
+  {
+    "id": 7,
+    "name": "Elegant Party Look",
+    "style": "party",
+    "occasion": "party",
+    "items": [
+      11,
+      13
+    ],
+    "description": "Stunning party dress with elegant heels",
+    "price_range": "$150-250",
+    "image_url": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+    "tags": "party,elegant,glamorous"
+  },
+  {
+    "id": 8,
+    "name": "Party Blazer Look",
+    "style": "party",
+    "occasion": "party",
+    "items": [
+      12,
+      2,
+      3
+    ],
+    "description": "Stylish party outfit with blazer",
+    "price_range": "$200-300",
+    "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+    "tags": "party,stylish,trendy"
+  },
+  {
+    "id": 9,
+    "name": "Sparkling Party Top",
+    "style": "party",
+    "occasion": "party",
+    "items": [
+      14,
+      2,
+      13
+    ],
+    "description": "Glamorous party look with sequins",
+    "price_range": "$130-200",
+    "image_url": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",
+    "tags": "party,sparkly,glamorous"
+  },
+  {
+    "id": 10,
+    "name": "Gym Ready",
+    "style": "sporty",
+    "occasion": "sporty",
+    "items": [
+      15,
+      16,
+      17
+    ],
+    "description": "Complete workout outfit",
+    "price_range": "$200-300",
+    "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400",
+    "tags": "athletic,performance,comfortable"
+  },
+  {
+    "id": 11,
+    "name": "Yoga Outfit",
+    "style": "sporty",
+    "occasion": "sporty",
+    "items": [
+      15,
+      18
+    ],
+    "description": "Comfortable yoga and fitness outfit",
+    "price_range": "$130-200",
+    "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400",
+    "tags": "athletic,yoga,comfortable"
+  },
+  {
+    "id": 12,
+    "name": "Running Outfit",
+    "style": "sporty",
+    "occasion": "sporty",
+    "items": [
+      15,
+      16,
+      17
+    ],
+    "description": "High-performance running outfit",
+    "price_range": "$200-300",
+    "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400",
+    "tags": "athletic,running,performance"
+  }
+]

@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+
+{% block title %}Style Analytics - Find Your Own Style{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="fas fa-chart-line me-2"></i>Your Style Analytics</h1>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" onclick="refreshAnalytics()">
+                        <i class="fas fa-sync-alt me-2"></i>Refresh Data
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="exportAnalytics()">
+                        <i class="fas fa-download me-2"></i>Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-tshirt fa-3x text-primary mb-3"></i>
+                    <h3 class="card-title" id="totalOutfits">0</h3>
+                    <p class="card-text text-muted">Total Outfits Saved</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-palette fa-3x text-success mb-3"></i>
+                    <h3 class="card-title" id="favoriteColor">-</h3>
+                    <p class="card-text text-muted">Favorite Color</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-rupee-sign fa-3x text-warning mb-3"></i>
+                    <h3 class="card-title" id="averagePrice">₹0</h3>
+                    <p class="card-text text-muted">Average Price</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-star fa-3x text-info mb-3"></i>
+                    <h3 class="card-title" id="aiConfidence">0%</h3>
+                    <p class="card-text text-muted">AI Confidence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Style Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="styleChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Occasion Breakdown</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="occasionChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-palette me-2"></i>Color Preferences</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row" id="colorPreferences">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-robot me-2"></i>AI Style Insights</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div>
+                                    <h6>Style Personality</h6>
+                                    <p class="text-muted small mb-0" id="stylePersonality">Analyzing your preferences...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-trending-up"></i>
+                                </div>
+                                <div>
+                                    <h6>Trending Styles</h6>
+                                    <p class="text-muted small mb-0" id="trendingStyles">Based on your choices...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <div>
+                                    <h6>Recommendations</h6>
+                                    <p class="text-muted small mb-0" id="aiRecommendations">Personalized suggestions...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Style Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline" id="recentActivity">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let styleChart, occasionChart;
+
+document.addEventListener('DOMContentLoaded', async function() {
+    await loadAnalytics();
+    initializeCharts();
+});
+
+async function loadAnalytics() {
+    
+    let analytics;
+    try {
+        const res = await fetch('/analytics_data');
+        const data = await res.json();
+        analytics = {
+            totalOutfits: data.totalOutfits || 0,
+            mostCommonStyle: data.mostCommonStyle || 'casual',
+            averagePrice: data.averagePrice || 0,
+            colorPreferences: data.colorPreferences || {},
+            occasionBreakdown: data.occasionBreakdown || {}
+        };
+    } catch (e) {
+        analytics = FindYourStyle.getStyleAnalytics();
+    }
+    
+    
+    document.getElementById('totalOutfits').textContent = analytics.totalOutfits;
+    document.getElementById('favoriteColor').textContent = getMostCommonColor(analytics.colorPreferences);
+    document.getElementById('averagePrice').textContent = `₹${Math.round(analytics.averagePrice).toLocaleString()}`;
+    
+    
+    updateStylePersonality(analytics);
+    updateTrendingStyles(analytics);
+    updateAIRecommendations(analytics);
+    
+   
+    updateColorPreferences(analytics.colorPreferences);
+    
+    updateRecentActivity();
+}
+
+function getMostCommonColor(colorPrefs) {
+    if (Object.keys(colorPrefs).length === 0) return 'None';
+    
+    return Object.keys(colorPrefs).reduce((a, b) => 
+        colorPrefs[a] > colorPrefs[b] ? a : b);
+}
+
+function updateStylePersonality(analytics) {
+    const personality = analytics.mostCommonStyle;
+    const personalityText = {
+        'casual': 'You prefer comfortable, relaxed styles that work for everyday wear.',
+        'formal': 'You lean towards professional, sophisticated looks for work and formal events.',
+        'party': 'You love bold, trendy styles that make a statement at social events.',
+        'sporty': 'You prioritize comfort and functionality in your fashion choices.'
+    };
+    
+    document.getElementById('stylePersonality').textContent = 
+        personalityText[personality] || 'Your style is uniquely yours!';
+}
+
+function updateTrendingStyles(analytics) {
+    const trends = Object.keys(analytics.occasionBreakdown);
+    const topOccasion = trends.reduce((a, b) => 
+        analytics.occasionBreakdown[a] > analytics.occasionBreakdown[b] ? a : b, 'casual');
+    
+    document.getElementById('trendingStyles').textContent = 
+        `You're most active with ${topOccasion} styles.`;
+}
+
+function updateAIRecommendations(analytics) {
+    const recommendations = [
+        'Try mixing different textures for more visual interest.',
+        'Consider adding more color to your wardrobe.',
+        'Your style is well-balanced across different occasions.',
+        'Experiment with layering for more versatile looks.'
+    ];
+    
+    const randomRec = recommendations[Math.floor(Math.random() * recommendations.length)];
+    document.getElementById('aiRecommendations').textContent = randomRec;
+}
+
+function updateColorPreferences(colorPrefs) {
+    const container = document.getElementById('colorPreferences');
+    container.innerHTML = '';
+    
+    Object.entries(colorPrefs).forEach(([color, count]) => {
+        const colorDiv = document.createElement('div');
+        colorDiv.className = 'col-md-3 mb-3';
+        colorDiv.innerHTML = `
+            <div class="d-flex align-items-center">
+                <div class="color-swatch me-3" style="background-color: ${getColorValue(color)}; width: 30px; height: 30px; border-radius: 50%;"></div>
+                <div>
+                    <h6 class="mb-0 text-capitalize">${color}</h6>
+                    <small class="text-muted">${count} items</small>
+                </div>
+            </div>
+        `;
+        container.appendChild(colorDiv);
+    });
+}
+
+function getColorValue(color) {
+    const colorMap = {
+        'red': '#ff6b6b',
+        'blue': '#4ecdc4',
+        'green': '#45b7d1',
+        'black': '#2c3e50',
+        'white': '#ecf0f1',
+        'gray': '#95a5a6',
+        'brown': '#8b4513'
+    };
+    return colorMap[color.toLowerCase()] || '#6c5ce7';
+}
+
+function updateRecentActivity() {
+    const container = document.getElementById('recentActivity');
+    const activities = [
+        { action: 'Saved outfit', item: 'Casual Summer Look', time: '2 hours ago', icon: 'fas fa-heart' },
+        { action: 'Generated outfit', item: 'Business Professional', time: '1 day ago', icon: 'fas fa-magic' },
+        { action: 'Viewed recommendations', item: 'Party Styles', time: '2 days ago', icon: 'fas fa-eye' },
+        { action: 'Completed quiz', item: 'Style Preferences', time: '3 days ago', icon: 'fas fa-clipboard-check' }
+    ];
+    
+    container.innerHTML = activities.map(activity => `
+        <div class="d-flex align-items-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                <i class="${activity.icon}"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="mb-0">${activity.action}</h6>
+                <small class="text-muted">${activity.item} • ${activity.time}</small>
+            </div>
+        </div>
+    `).join('');
+}
+
+function initializeCharts() {
+    
+    const styleCtx = document.getElementById('styleChart').getContext('2d');
+    styleChart = new Chart(styleCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Casual', 'Formal', 'Party', 'Sporty'],
+            datasets: [{
+                data: [40, 30, 20, 10],
+                backgroundColor: [
+                    '#6c5ce7',
+                    '#a29bfe',
+                    '#fd79a8',
+                    '#fdcb6e'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    
+    const occasionCtx = document.getElementById('occasionChart').getContext('2d');
+    occasionChart = new Chart(occasionCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Work', 'Casual', 'Party', 'Gym'],
+            datasets: [{
+                label: 'Outfits',
+                data: [15, 25, 10, 8],
+                backgroundColor: '#6c5ce7',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+function refreshAnalytics() {
+    loadAnalytics();
+    FindYourStyle.showNotification('Analytics refreshed!', 'success');
+}
+
+function exportAnalytics() {
+    const analytics = FindYourStyle.getStyleAnalytics();
+    const dataStr = JSON.stringify(analytics, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = 'style-analytics.json';
+    link.click();
+    
+    FindYourStyle.showNotification('Analytics exported successfully!', 'success');
+}
+</script>
+{% endblock %}

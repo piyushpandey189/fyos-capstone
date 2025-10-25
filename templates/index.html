@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Find Your Own Style - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Find Your Own Style</h1>
+                <p class="lead mb-4">Discover your perfect fashion style with our AI-powered personal stylist. Get personalized outfit recommendations, style advice, and shopping suggestions tailored just for you.</p>
+                <div class="d-flex gap-3">
+                    {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Get Started</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">get to know the basics</a>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-outline-light btn-lg">Take Style Quiz</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" class="img-fluid rounded shadow" alt="Fashion Style">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">AI-Powered Recommendations</h5>
+                    <p class="card-text">Get personalized outfit suggestions based on your preferences, body type, and style goals using advanced AI technology.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-comments fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">AI Chat Assistant</h5>
+                    <p class="card-text">Chat with our AI stylist to get instant fashion advice, style tips, and answers to all your fashion queries.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-shopping-bag fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Smart Shopping</h5>
+                    <p class="card-text">Find the best deals and direct links to purchase recommended items from top fashion retailers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h2 class="mb-4">How FYOS Works</h2>
+                <div class="d-flex mb-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>Take Our Style Quiz</h5>
+                        <p>Answer a few questions about your preferences, body type, and lifestyle to help us understand your style.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>Get AI Recommendations</h5>
+                        <p>Receive personalized outfit suggestions tailored to your style, occasion, and budget preferences.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">3</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>Shop & Style</h5>
+                        <p>Browse recommended items, compare prices, and shop directly from trusted retailers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('proxy_image') }}?url=https://lh3.googleusercontent.com/a/ACg8ocJkQtEv6eGrrlOb6s4F0pzTpUvLtGtC5T9I74iO77nv6LNKmws=s96-c" class="img-fluid rounded shadow d-block mx-auto" alt="FYOS Logo" referrerpolicy="no-referrer" style="width: 300px; height: 300px; object-fit: contain;" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600';">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2>RECENT TRENDS</h2>
+        <p class="text-muted">Discover popular trends & outfit combinations</p>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <a href="https://www.hm.com/in-en/men/shop-by-product/view-all/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+            <div class="card">
+                <img src="{{ url_for('proxy_image') }}?url=https://i.pinimg.com/564x/11/6b/61/116b6142a3fcef775e41bbf381eb036d.jpg" class="card-img-top" alt="Casual Style" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400';">
+                <div class="card-body">
+                    <h5 class="card-title">Casual Weekend Look</h5>
+                    <p class="card-text">Perfect for everyday wear with comfort and style.</p>
+                    <span class="badge bg-primary">₹4,150-6,640</span>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="col-md-4 mb-4">
+            <a href="https://www.hugoboss.com/men-suits/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+            <div class="card">
+                <img src="{{ url_for('proxy_image') }}?url=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjBP7mgd3jPCX3MS2kClSeCyCOlzxsXkbgg&s" class="card-img-top" alt="Formal Style" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400';">
+                <div class="card-body">
+                    <h5 class="card-title">Business Professional</h5>
+                    <p class="card-text">Sharp and sophisticated for work and formal events.</p>
+                    <span class="badge bg-primary">₹16,600-33,200</span>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="col-md-4 mb-4">
+            <a href="https://www.zara.com/in/en/man-party" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+            <div class="card">
+                <img src="{{ url_for('proxy_image') }}?url=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXhs5-_y4wo6-u5QkNSyfjzeGpLIKToEY7sQ&s" class="card-img-top" alt="Party Style" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400';">
+                <div class="card-body">
+                    <h5 class="card-title">Night Out</h5>
+                    <p class="card-text">Stylish and trendy for parties and social events.</p>
+                    <span class="badge bg-primary">₹12,450-20,750</span>
+                </div>
+            </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

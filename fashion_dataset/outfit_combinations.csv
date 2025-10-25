@@ -1,0 +1,4 @@
+id,name,style,occasion,items,description,price_range,image_url,tags
+1,Business Professional,formal,work,"[1, 3, 6]",Complete professional look for business meetings,$400-500,https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400,"professional,business,formal"
+2,Casual Weekend,casual,casual,"[2, 4, 7]",Relaxed weekend outfit for casual outings,$150-200,https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400,"casual,comfortable,weekend"
+3,Summer Casual,casual,casual,"[5, 4]",Light and comfortable summer outfit,$100-150,https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400,"summer,casual,colorful"

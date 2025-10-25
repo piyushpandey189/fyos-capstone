@@ -1,0 +1,13 @@
+@echo off
+echo Installing dependencies...
+pip install requests
+echo.
+echo Installing all requirements...
+pip install -r requirements.txt
+echo.
+echo Testing application...
+python -c "import requests; print('Requests module installed successfully')"
+echo.
+echo Starting application...
+python app.py
+

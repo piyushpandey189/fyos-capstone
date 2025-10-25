@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Find Your Own Style{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Welcome back, {{ session.username }}!</h1>
+                <a href="{{ url_for('quiz') }}" class="btn btn-primary">
+                    <i class="fas fa-quiz me-2"></i>Take Style Quiz
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if profile %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Your Style Profile</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Age Range:</strong><br>
+                            <span class="badge bg-secondary">{{ profile[2] or 'Not specified' }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Gender:</strong><br>
+                            <span class="badge bg-secondary">{{ profile[3] or 'Not specified' }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Style:</strong><br>
+                            <span class="badge bg-primary">{{ profile[4] or 'Not specified' }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Budget:</strong><br>
+                            <span class="badge bg-success">{{ profile[7] or 'Not specified' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Complete Your Style Profile</h5>
+                <p>Take our style quiz to get personalized recommendations tailored just for you!</p>
+                <a href="{{ url_for('quiz') }}" class="btn btn-primary">Start Quiz</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-magic fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Get Recommendations</h5>
+                    <p class="card-text">Discover personalized outfit suggestions based on your style preferences.</p>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-primary">View Recommendations</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-comments fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">AI Chat Assistant</h5>
+                    <p class="card-text">Chat with our AI stylist for instant fashion advice and style tips.</p>
+                    <a href="{{ url_for('chat') }}" class="btn btn-success">Start Chatting</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-palette fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Style Quiz</h5>
+                    <p class="card-text">Complete your style profile to get more accurate recommendations.</p>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-warning">Take Quiz</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Quick Stats</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h3 class="text-primary">0</h3>
+                            <p class="text-muted">Outfits Recommended</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="text-success">0</h3>
+                            <p class="text-muted">Items Saved</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="text-warning">0</h3>
+                            <p class="text-muted">Style Quizzes Taken</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="text-info">0</h3>
+                            <p class="text-muted">AI Chats</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
